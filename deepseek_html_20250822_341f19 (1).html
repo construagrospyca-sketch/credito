@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Crédito - Constru_Agro SPYCA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0054a6; /* Azul corporativo */
+            --secondary: #00a859; /* Verde corporativo */
+            --accent: #ff9900;
+            --light: #f5f9ff;
+            --dark: #003b75;
+            --success: #00a859;
+            --warning: #ff9900;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-bottom: 5px solid var(--secondary);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+            font-weight: 800;
+        }
+        
+        .tagline {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0, 84, 166, 0.85), rgba(0, 84, 166, 0.9)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid var(--secondary);
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .whatsapp-button {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-family: 'Montserrat', sans-serif;
+            margin: 10px;
+        }
+        
+        .whatsapp-button:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 40px 0 20px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .benefit-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .infographic {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+        
+        .icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .card-content {
+            margin-bottom: 15px;
+        }
+        
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+        
+        .card-content li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .card-content li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .level-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .level {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .level-bronce {
+            background: linear-gradient(135deg, #cd7f32, #a56c28);
+        }
+        
+        .level-silver {
+            background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
+        }
+        
+        .level-gold {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+        }
+        
+        .level-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .payment-plan {
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .plan-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .example-box {
+            background-color: #e8f6ef;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .delivery-section {
+            background-color: #e8f6ef;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .delivery-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 40px 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .form-submit {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .form-submit:hover {
+            background: var(--primary);
+        }
+        
+        .faq-container {
+            margin: 40px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .faq-answer {
+            background: white;
+            padding: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 10px 10px 0 0;
+            border-top: 5px solid var(--secondary);
+        }
+        
+        .footer-address {
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .products {
+            background: var(--secondary);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .products-title {
+            color: white;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .infographic {
+                grid-template-columns: 1fr;
+            }
+            
+            .level-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Constru_Agro <span>SPYCA</span></div>
+            <div class="tagline">FERRETERIA Y AGROTIENDA</div>
+            <p>Distribución y Comercialización de Materiales para la Construcción</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>Concreta Tus Proyectos Con Nuestro Crédito</h1>
+            <p>Sabemos que quieres cumplir tu sueño de mejorar tu negocio, local o vivienda. Por eso te ofrecemos esta modalidad de crédito para que obtengas tus materiales de forma rápida y con pagos cómodos que se adaptan a tu presupuesto.</p>
+            <div>
+                <a href="#form" class="cta-button">¡Solicita Información!</a>
+                <a href="https://wa.me/584120930886?text=Hola,%20estoy%20interesado%20en%20el%20programa%20de%20crédito%20de%20Constru_Agro%20SPYCA" class="whatsapp-button" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="products">
+            <h3 class="products-title">Productos que ofrecemos</h3>
+            <p>ARENA – BLOQUES – CEMENTO – CABILLAS – HERRAMIENTAS – ELECTRICIDAD – PLOMERÍA Y MUCHO MÁS...</p>
+        </div>
+        
+        <div class="delivery-section">
+            <div class="delivery-icon">
+                <i class="fas fa-truck"></i>
+            </div>
+            <h2>¡Despacho a Domicilio!</h2>
+            <p>Contamos con transporte propio para llevar tus materiales hasta tu obra o negocio. Pregunta por nuestro servicio de entrega al momento de tu compra.</p>
+        </div>
+        
+        <h2 class="section-title">Beneficios de Nuestro Programa</h2>
+        <div class="benefits">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 class="benefit-title">Pagos Quincenales</h3>
+                <p>Adaptamos los pagos a tu flujo de ingresos con cuotas cada 15 días.</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="benefit-title">Mejora tu Nivel</h3>
+                <p>Después de pagos exitosos, accedes a mejores condiciones de crédito.</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3 class="benefit-title">Sin Complicaciones</h3>
+                <p>Trámites simples y aprobación rápida para clientes de confianza.</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Cómo Funciona Nuestro Sistema</h2>
+        <div class="infographic">
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon">📋</div>
+                    <h2 class="card-title">Requisitos</h2>
+                </div>
+                <div class="card-content">
+                    <p>Para participar en nuestro programa de crédito:</p>
+                    <ul>
+                        <li>Ser cliente de Constru_Agro SPYCA</li>
+                        <li>Proporcionar documentación básica (cédula y referencia)</li>
+                        <li>Aceptar términos y condiciones del programa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon">⏰</div>
+                    <h2 class="card-title">Proceso de Pago</h2>
+                </div>
+                <div class="card-content">
+                    <p>Facilitamos tus pagos:</p>
+                    <ul>
+                        <li>Pago inicial: 50% al recibir los materiales</li>
+                        <li>3 cuotas quincenales para el saldo restante</li>
+                        <li>Fechas de pago: días 15 y 30 de cada mes</li>
+                        <li>Aceptamos efectivo y transferencias</li>
+                        <li>Recordatorios por WhatsApp</li>
+                    </ul>
+                    
+                    <div class="example-box">
+                        <div class="plan-title">Ejemplo Plan Bronce:</div>
+                        <p>• Pago inicial: 50%</p>
+                        <p>• 3 cuotas quincenales para el saldo</p>
+                        <p>• Hasta $60 de financiamiento</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card full-width">
+                <div class="card-header">
+                    <div class="icon">🏆</div>
+                    <h2 class="card-title">Niveles de Crédito</h2>
+                </div>
+                <div class="level-container">
+                    <div class="level level-bronce">
+                        <div class="level-title">BRONCE</div>
+                        <p>Clientes recurrentes</p>
+                        <p>Hasta $60</p>
+                        <p>Entrada: 50%</p>
+                        <p>3 cuotas quincenales</p>
+                    </div>
+                    
+                    <div class="level level-silver">
+                        <div class="level-title">PLATA</div>
+                        <p>2 créditos exitosos</p>
+                        <p>Hasta $120</p>
+                        <p>Entrada: 40%</p>
+                        <p>4 cuotas quincenales</p>
+                    </div>
+                    
+                    <div class="level level-gold">
+                        <div class="level-title">ORO</div>
+                        <p>4+ créditos exitosos</p>
+                        <p>Hasta $200</p>
+                        <p>Entrada: 30%</p>
+                        <p>5 cuotas quincenales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Quiénes pueden aplicar al programa de crédito?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Nuestro programa está disponible para clientes de Constru_Agro SPYCA. Para los clientes recurrentes ofrecemos el plan Bronce con entrega inmediata de materiales. Para nuevos clientes, ofrecemos un sistema de apartado que permite financiar la compra y recibir los materiales al completar el pago.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Qué opciones tienen para clientes nuevos?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Para clientes que aún no tienen historial con nosotros, ofrecemos un sistema de apartado: puedes reservar tus materiales con el 50% de inicial и pagar el saldo en 3 cuotas quincenales. Los materiales se entregan al completar el pago total. Este sistema te permite construir historial crediticio con nosotros para acceder a mejores condiciones en el futuro.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Hay intereses o cargos adicionales?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    No cobramos intereses sobre el financiamiento. Solo aplicamos recargos moderados en casos de mora después de 2 días de retraso (2% a los 2 días, 5% después de 8 días).
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Cómo puedo mejorar mi nivel de crédito?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Cumpliendo puntualmente con tus pagos. Después de 2 créditos pagados en tiempo, ascenderás al nivel Plata. Con 4 créditos exitosos, al nivel Oro. Los pagos puntuales en el sistema de apartado también cuentan para construir tu historial.
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Solicita Más Información</h2>
+        <div class="contact-form" id="form">
+            <form action="https://formsubmit.co/spyca.ca@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Nueva solicitud de crédito!">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Número de teléfono</label>
+                    <input type="tel" id="phone" name="phone" placeholder="0424-XXX-XXXX" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo electrónico (opcional)</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="interest">Me interesa el:</label>
+                    <select id="interest" name="plan">
+                        <option value="Bronce">Plan Bronce (hasta $60)</option>
+                        <option value="Plata">Plan Plata (hasta $120)</option>
+                        <option value="Oro">Plan Oro (hasta $200)</option>
+                        <option value="Apartado">Sistema de Apartado</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Mensaje (opcional)</label>
+                    <textarea id="message" name="message" rows="4" placeholder="¿Alguna pregunta específica?"></textarea>
+                </div>
+                
+                <button type="submit" class="form-submit">Enviar solicitud de información</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p>O contáctanos directamente por WhatsApp:</p>
+                <a href="https://wa.me/584120930886?text=Hola,%20estoy%20interesado%20en%20el%20programa%20de%20crédito%20de%20Constru_Agro%20SPYCA" class="whatsapp-button" target="_blank" style="display: inline-block; width: auto;">
+                    <i class="fab fa-whatsapp"></i> Chatear con nosotros
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>Constru_Agro SPYCA</h3>
+            <div class="footer-address">
+                <p>Santa Eduviges, Pavia Km 11.5 Carretera Lara-Falcón</p>
+                <p>Estado Lara, Venezuela</p>
+            </div>
+            
+            <p>spyca.ca@gmail.com</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0424-5099794</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0412-1525068</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0412-0930886</span>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://instagram.com/construagro_spyca" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/584120930886" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            
+            <p>© 2023 Constru_Agro SPYCA - Programa de Crédito</p>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad para las preguntas frecuentes
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isVisible = answer.style.display === 'block';
+                
+                answer.style.display = isVisible ? 'none' : 'block';
+                question.querySelector('i').classList.toggle('fa-chevron-down');
+                question.querySelector('i').classList.toggle('fa-chevron-up');
+            });
+        });
+        
+        // Inicialmente ocultar las respuestas
+        document.querySelectorAll('.faq-answer').forEach(answer => {
+            answer.style.display = 'none';
+        });
+        
+        // Manejo del formulario
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Mostrar mensaje de confirmación
+            alert('¡Gracias por tu interés! Nos comunicaremos contigo pronto.');
+            
+            // Enviar el formulario
+            this.submit();
+            
+            // Opcional: resetear el formulario después de 1 segundo
+            setTimeout(() => {
+                this.reset();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
